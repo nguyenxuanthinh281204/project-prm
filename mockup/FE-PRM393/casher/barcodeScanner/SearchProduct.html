@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Product - POS System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            height: 100vh;
+            color: #1a1d21;
+        }
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+        }
+        .sidebar-header {
+            padding: 1.5rem 1.5rem 1.25rem;
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+        .sidebar-header .logo {
+            width: 36px; height: 36px;
+            background: white;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #667eea; font-weight: 700; font-size: 0.95rem;
+        }
+        .sidebar-title { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; }
+        .sidebar-content { flex: 1; display: flex; flex-direction: column; }
+        .sidebar-menu { list-style: none; padding: 0.75rem 0; flex: 1; }
+        .sidebar-menu li { margin-bottom: 0; }
+        .sidebar-menu a {
+            display: block;
+            padding: 0.95rem 1.5rem;
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border-left: 3px solid rgba(255, 255, 255, 0.9);
+        }
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border-left: 3px solid white;
+            font-weight: 600;
+        }
+        .sidebar-footer {
+            padding: 0.5rem 0 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+        .logout-btn {
+            display: block;
+            padding: 0.95rem 1.5rem;
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+            width: 100%; background: none; border: none; cursor: pointer; text-align: left;
+        }
+        .logout-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .header {
+            background: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            border-bottom: 1px solid #e8eaed;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .header-right { display: flex; align-items: center; gap: 1.25rem; }
+        .time-badge {
+            background: #0d9488;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .user-info { display: flex; align-items: center; gap: 0.75rem; }
+        .user-avatar {
+            width: 40px; height: 40px;
+            background: #d97706;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 0.9rem;
+        }
+        .user-details { font-size: 0.9rem; }
+        .user-details .name { font-weight: 600; color: #1a1d21; }
+        .user-details .role { color: #6b7280; font-size: 0.8rem; margin-top: 1px; }
+
+        .content { padding: 2rem; flex: 1; overflow-y: auto; }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .content-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1d21;
+            letter-spacing: -0.02em;
+        }
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .search-row label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        .search-row input {
+            padding: 0.6rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            min-width: 260px;
+        }
+        .search-row input:focus {
+            outline: none;
+            border-color: #0d9488;
+            box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+        }
+        .btn-back {
+            padding: 0.5rem 1rem;
+            background: #374151;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .btn-back:hover { background: #1f2937; }
+
+        .table-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid #e8eaed;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .table th,
+        .table td {
+            padding: 0.875rem 1rem;
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+        .table th {
+            background: #f7f8fa;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .table td { color: #374151; }
+        .table tbody tr:hover { background: #f7f8fa; }
+        .table th:nth-child(1), .table td:nth-child(1) { width: 4rem; text-align: center; }
+        .table th:nth-child(2), .table td:nth-child(2) { width: 10rem; text-align: left; }
+        .table th:nth-child(3), .table td:nth-child(3) { width: auto; text-align: left; }
+        .table th:nth-child(4), .table td:nth-child(4) { width: 10rem; text-align: left; }
+        .table th:nth-child(5), .table td:nth-child(5) { width: 9rem; text-align: left; }
+        .table th:nth-child(6), .table td:nth-child(6) { width: 8rem; text-align: right; }
+        .table th:nth-child(7), .table td:nth-child(7) { width: 8rem; text-align: right; }
+
+        .no-results {
+            padding: 2rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 0; }
+            .content { padding: 1rem; }
+            .table-container { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">P</div>
+            <div class="sidebar-title">SMS SYSTEM</div>
+        </div>
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li><a href="BarcodeScanner.html" class="active">Barcode Scanner</a></li>
+                <li><a href="../customer/ListCustomer.html">Customer</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="../../systemAccessSecurity/login.html" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="header-right">
+                <div class="time-badge">11:20:00 AM</div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="name">John Smith</div>
+                        <div class="role">Cashier</div>
+                    </div>
+                    <div class="user-avatar">D</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="content-header">
+                <h1 class="content-title">Search Product</h1>
+                <div class="search-row">
+                    <label for="searchInput">Search sản phẩm:</label>
+                    <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm..." autocomplete="off">
+                    <a href="BarcodeScanner.html" class="btn-back">← Back to POS</a>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Barcode</th>
+                            <th>Products</th>
+                            <th>Category</th>
+                            <th>Expire</th>
+                            <th>Price</th>
+                            <th>In Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var products = [
+                { sn: 1, barcode: '8901234567890', name: 'Anni Item1', category: 'Food', expire: '01/06/2025', price: 85000, stock: 50 },
+                { sn: 2, barcode: '8901234567891', name: 'BD item1', category: 'Stationery', expire: '15/07/2025', price: 120000, stock: 30 },
+                { sn: 3, barcode: '8901234567892', name: 'Wed Item1', category: 'Food', expire: '20/08/2025', price: 95000, stock: 45 },
+                { sn: 4, barcode: '8901234567893', name: 'Product D', category: 'Electronics', expire: '10/09/2025', price: 150000, stock: 20 },
+                { sn: 5, barcode: '8901234567894', name: 'Product E', category: 'Beverage', expire: '05/10/2025', price: 45000, stock: 60 },
+                { sn: 6, barcode: 'B100001', name: 'Biro', category: 'Stationery', expire: '02/04/2025', price: 750, stock: 200 },
+                { sn: 7, barcode: 'ACD00909', name: 'Exercise Book', category: 'Stationery', expire: '03/04/2025', price: 1350, stock: 300 },
+                { sn: 8, barcode: 'AGT90012', name: 'Big Note', category: 'Stationery', expire: '04/04/2025', price: 400, stock: 0 },
+                { sn: 9, barcode: 'CHA10001', name: 'Colored Chalk', category: 'Stationery', expire: '05/04/2025', price: 450, stock: 200 },
+                { sn: 10, barcode: 'IND001', name: 'Indomie', category: 'Food', expire: '12/05/2025', price: 300, stock: 500 },
+                { sn: 11, barcode: 'MILK002', name: 'Milk 1L', category: 'Beverage', expire: '01/06/2025', price: 25000, stock: 80 },
+                { sn: 12, barcode: 'RICE003', name: 'Rice 5kg', category: 'Food', expire: '30/12/2025', price: 95000, stock: 120 }
+            ];
+
+            var tbody = document.getElementById('tableBody');
+            var searchInput = document.getElementById('searchInput');
+
+            function fmtPrice(n) {
+                return (n || 0).toLocaleString('vi-VN') + 'đ';
+            }
+
+            function render(filter) {
+                var q = (filter || '').trim().toLowerCase();
+                var list = products.filter(function (p) {
+                    if (!q) return true;
+                    return (p.name || '').toLowerCase().indexOf(q) >= 0 ||
+                           (p.barcode || '').toLowerCase().indexOf(q) >= 0 ||
+                           (p.category || '').toLowerCase().indexOf(q) >= 0;
+                });
+                var html = '';
+                list.forEach(function (p, i) {
+                    html += '<tr>' +
+                        '<td>' + (i + 1) + '</td>' +
+                        '<td>' + p.barcode + '</td>' +
+                        '<td>' + p.name + '</td>' +
+                        '<td>' + p.category + '</td>' +
+                        '<td>' + p.expire + '</td>' +
+                        '<td>' + fmtPrice(p.price) + '</td>' +
+                        '<td>' + p.stock + '</td></tr>';
+                });
+                if (!html) {
+                    html = '<tr><td colspan="7" class="no-results">Không tìm thấy sản phẩm nào phù hợp.</td></tr>';
+                }
+                tbody.innerHTML = html;
+            }
+
+            searchInput.addEventListener('input', function () {
+                render(this.value);
+            });
+
+            searchInput.addEventListener('keyup', function (e) {
+                if (e.key === 'Enter') render(this.value);
+            });
+
+            var params = new URLSearchParams(window.location.search);
+            var q = params.get('q') || '';
+            searchInput.value = q;
+            render(q);
+        })();
+    </script>
+</body>
+</html>

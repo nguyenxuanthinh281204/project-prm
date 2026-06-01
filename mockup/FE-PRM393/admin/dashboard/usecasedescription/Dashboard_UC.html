@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Documentation</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ffe6cf;
+            font-weight: bold;
+        }
+
+        .header-col {
+            background-color: #ffe6cf;
+            font-weight: bold;
+            width: 150px;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Table 3-4: Screen Definition</h3>
+    <table>
+        <thead>
+            <tr>
+                <th class="center" style="width: 50px;">#</th>
+                <th>Field Name</th>
+                <th>Type</th>
+                <th>Mandatory</th>
+                <th class="center" style="width: 80px;">Max Length</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Screen Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays "Dashboard - POS System"</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Sidebar Menu</td>
+                <td>Menu</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Navigation menu to access different modules (Users, Customer, etc.)</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Time Badge</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays current system time</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>Today Sales</td>
+                <td>Card/Link</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays total sales amount for the current day. Links to Report.</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>Expired</td>
+                <td>Card/Link</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays count of expired products. Links to Expired Products.</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Today Invoice</td>
+                <td>Card/Link</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays count of invoices created today. Links to Orders.</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>New Products</td>
+                <td>Card/Link</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays count of new products added. Links to Product List.</td>
+            </tr>
+            <tr>
+                <td class="center">8</td>
+                <td>Statistical Cards</td>
+                <td>Card</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Grid of cards showing: Suppliers count, Invoices count, Month Sales, Last 3/6 Months Record, Users
+                    count, Available Products, Year Revenue.</td>
+            </tr>
+            <tr>
+                <td class="center">9</td>
+                <td>Sales Overview Chart</td>
+                <td>Chart</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Line chart showing daily sales trends.</td>
+            </tr>
+            <tr>
+                <td class="center">10</td>
+                <td>Top Products Chart</td>
+                <td>Chart</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Pie chart showing top selling products percentages.</td>
+            </tr>
+            <tr>
+                <td class="center">11</td>
+                <td>Transactions Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays "Today's [Date] Transactions"</td>
+            </tr>
+            <tr>
+                <td class="center">12</td>
+                <td>Transactions Table</td>
+                <td>Table</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Table listing recent transactions with columns: Order ID, Payment, Amount, Attendant, Status.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Use Case Description</h3>
+    <table>
+        <tr>
+            <td class="header-col">Use Case ID</td>
+            <td>UC43</td>
+            <td class="header-col">Use Case Name</td>
+            <td>View Dashboard Revenue & Order</td>
+        </tr>
+        <tr>
+            <td class="header-col">Author</td>
+            <td>ThinhNX</td>
+            <td class="header-col">Version</td>
+            <td>1.0</td>
+            <td class="header-col">Date</td>
+            <td>03/02/2026</td>
+        </tr>
+        <tr>
+            <td class="header-col">Actor</td>
+            <td colspan="5">Admin, Manager</td>
+        </tr>
+        <tr>
+            <td class="header-col">Description</td>
+            <td colspan="5">
+                This function allows Admin and Manager to view a comprehensive dashboard containing key performance
+                indicators (KPIs),
+                sales charts, and a list of recent transactions.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Precondition</td>
+            <td colspan="5">
+                PRE-01: The user is logged into the system.<br>
+                PRE-02: The user has permission to access the Dashboard.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Trigger</td>
+            <td colspan="5">TRG-01: The user logs in or clicks the "Dashboard" menu item.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Post-Condition</td>
+            <td colspan="5">
+                POS-01: The system displays the Dashboard screen with real-time data.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6" class="header-col" style="background-color: #ffe6cf;">Main flows</td>
+        </tr>
+        <tr>
+            <td class="header-col">Step</td>
+            <td class="header-col">Actor</td>
+            <td colspan="4" class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">1</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">accesses the Dashboard page.</td>
+        </tr>
+        <tr>
+            <td class="center">2</td>
+            <td>System</td>
+            <td colspan="4">Retrieves summary data (Today Sales, Expired items, Invoice counts, Product counts) from the
+                database.</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>System</td>
+            <td colspan="4">Retrieves statistical data (Suppliers, Total Invoices, Monthly/Yearly Sales) from the
+                database.</td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td colspan="4">Generates "Sales Overview" line chart and "Top Products" pie chart based on historical data.
+            </td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>System</td>
+            <td colspan="4">Retrieves the list of transactions for the current day.</td>
+        </tr>
+        <tr>
+            <td class="center">6</td>
+            <td>System</td>
+            <td colspan="4">Displays the complete Dashboard screen with all cards, charts, and the transaction table.
+            </td>
+        </tr>
+    </table>
+
+    <h3>Alternative flows</h3>
+    <table>
+        <tr>
+            <td class="header-col">AT1</td>
+            <td colspan="2">At step 5 in the main flows, if there are no transactions for today.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">5.1</td>
+            <td>System</td>
+            <td>Detects zero transactions for the current date.</td>
+        </tr>
+        <tr>
+            <td class="center">5.2</td>
+            <td>System</td>
+            <td>Displays an empty table or "No transactions found" message in the Transactions section.</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <h3>Business Rules</h3>
+    <table>
+        <tr>
+            <td class="center header-col" style="width: 50px;">#</td>
+            <td class="header-col">Rule Description</td>
+        </tr>
+        <tr>
+            <td class="center">BR-01</td>
+            <td>"Today Sales" and "Today Invoice" must reflect data created between 00:00:00 and 23:59:59 of the current
+                server date.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-02</td>
+            <td>Monetary values must be displayed in Vietnamese Dong (VND) with thousands separators.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-03</td>
+            <td>The "Sales Overview" chart should show data for at least the last 7 days by default.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-04</td>
+            <td>Only Admin and Manager roles are allowed to view sensitive revenue data.</td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Report Documentation</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ffe6cf;
+            font-weight: bold;
+        }
+
+        .header-col {
+            background-color: #ffe6cf;
+            font-weight: bold;
+            width: 150px;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Table 3-5: Screen Definition</h3>
+    <table>
+        <thead>
+            <tr>
+                <th class="center" style="width: 50px;">#</th>
+                <th>Field Name</th>
+                <th>Type</th>
+                <th>Mandatory</th>
+                <th class="center" style="width: 80px;">Max Length</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Screen Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays "Sales Report for the Month of [Month, Year]"</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Time Badge</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays current system time</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Payment Summary Cards</td>
+                <td>Card</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Four cards displaying total amounts for Cash, Transfer, POS, and Cheque payments.</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>From Date</td>
+                <td>Date Picker</td>
+                <td>No</td>
+                <td class="center"></td>
+                <td>Filter start date for the report</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>To Date</td>
+                <td>Date Picker</td>
+                <td>No</td>
+                <td class="center"></td>
+                <td>Filter end date for the report</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Payment Type Filter</td>
+                <td>Dropdown</td>
+                <td>No</td>
+                <td class="center"></td>
+                <td>Filter by payment method (All, Cash, Transfer, POS, Cheque)</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>Search Record</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Triggers the search/filter action</td>
+            </tr>
+            <tr>
+                <td class="center">8</td>
+                <td>Export Excel</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Exports the current report data to an Excel file</td>
+            </tr>
+            <tr>
+                <td class="center">9</td>
+                <td>Report Table</td>
+                <td>Table</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays list of transactions with Order ID, Phone, Total, Discount, Payable, Payment Method,
+                    Status, Cashier.</td>
+            </tr>
+            <tr>
+                <td class="center">10</td>
+                <td>Total Revenue</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays the sum of "Payable" amounts from the table.</td>
+            </tr>
+            <tr>
+                <td class="center">11</td>
+                <td>AI Assistant</td>
+                <td>Button/Chat</td>
+                <td>No</td>
+                <td class="center"></td>
+                <td>Floating button to open AI chat for querying report data.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Use Case Description</h3>
+    <table>
+        <tr>
+            <td class="header-col">Use Case ID</td>
+            <td>UC44</td>
+            <td class="header-col">Use Case Name</td>
+            <td>View Sales Report</td>
+        </tr>
+        <tr>
+            <td class="header-col">Author</td>
+            <td>ThinhNX</td>
+            <td class="header-col">Version</td>
+            <td>1.0</td>
+            <td class="header-col">Date</td>
+            <td>03/02/2026</td>
+        </tr>
+        <tr>
+            <td class="header-col">Actor</td>
+            <td colspan="5">Admin, Manager</td>
+        </tr>
+        <tr>
+            <td class="header-col">Description</td>
+            <td colspan="5">
+                This function allows Admin and Manager to view sales reports, filter by date and payment type,
+                view total revenue, and export data.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Precondition</td>
+            <td colspan="5">
+                PRE-01: The user is logged into the system.<br>
+                PRE-02: The user has permission to access Reports.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Trigger</td>
+            <td colspan="5">TRG-01: The user clicks the "Reports" menu item.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Post-Condition</td>
+            <td colspan="5">
+                POS-01: The system displays the Sales Report screen with data.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6" class="header-col" style="background-color: #ffe6cf;">Main flows</td>
+        </tr>
+        <tr>
+            <td class="header-col">Step</td>
+            <td class="header-col">Actor</td>
+            <td colspan="4" class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">1</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">Accesses the Reports page.</td>
+        </tr>
+        <tr>
+            <td class="center">2</td>
+            <td>System</td>
+            <td colspan="4">Retrieves sales data for the current month (default) from the database.</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>System</td>
+            <td colspan="4">Calculates totals for each payment method and the grand total revenue.</td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td colspan="4">Displays the <b>Sales Report</b> screen with the data table and summary cards.</td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">(Optional) Enters a Date Range or selects a Payment Type and clicks <b>Search Record</b>.
+            </td>
+        </tr>
+        <tr>
+            <td class="center">6</td>
+            <td>System</td>
+            <td colspan="4">Filters the data based on the criteria and updates the table and summary cards.</td>
+        </tr>
+        <tr>
+            <td class="center">7</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">(Optional) Clicks <b>Export Excel</b>.</td>
+        </tr>
+        <tr>
+            <td class="center">8</td>
+            <td>System</td>
+            <td colspan="4">Generates and downloads the Excel file containing the current report data.</td>
+        </tr>
+    </table>
+
+    <h3>Alternative flows</h3>
+    <table>
+        <tr>
+            <td class="header-col">AT1</td>
+            <td colspan="2">At step 6 in the main flows, if no records match the filter.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">6.1</td>
+            <td>System</td>
+            <td>Displays an empty table and sets totals to 0.</td>
+        </tr>
+        <tr>
+            <td class="center">6.2</td>
+            <td>System</td>
+            <td>(Optional) Displays a notification "No records found".</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <h3>Business Rules</h3>
+    <table>
+        <tr>
+            <td class="center header-col" style="width: 50px;">#</td>
+            <td class="header-col">Rule Description</td>
+        </tr>
+        <tr>
+            <td class="center">BR-01</td>
+            <td>Default view shows data for the current month (from 1st to current date).</td>
+        </tr>
+        <tr>
+            <td class="center">BR-02</td>
+            <td>Total Revenue is calculated based on the "Payable" amount (after discount).</td>
+        </tr>
+        <tr>
+            <td class="center">BR-03</td>
+            <td>Exported Excel file should include all columns currently visible in the table.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-04</td>
+            <td>Only completed (Paid) transactions should be included in the revenue calculation (depending on business
+                policy, here assumed).</td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

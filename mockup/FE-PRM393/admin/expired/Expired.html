@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expiration Notification - POS System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            height: 100vh;
+            color: #1a1d21;
+        }
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+        }
+        .sidebar-header {
+            padding: 1.5rem 1.5rem 1.25rem;
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+        .sidebar-header .logo {
+            width: 36px; height: 36px;
+            background: white;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #667eea; font-weight: 700; font-size: 0.95rem;
+        }
+        .sidebar-title { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; }
+        .sidebar-content { flex: 1; display: flex; flex-direction: column; }
+        .sidebar-menu { list-style: none; padding: 0.75rem 0; flex: 1; }
+        .sidebar-menu li { margin-bottom: 0; }
+        .sidebar-menu a {
+            display: block;
+            padding: 0.95rem 1.5rem;
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border-left: 3px solid rgba(255, 255, 255, 0.9);
+        }
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border-left: 3px solid white;
+            font-weight: 600;
+        }
+        .sidebar-footer {
+            padding: 0.5rem 0 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+        .logout-btn {
+            display: block;
+            padding: 0.95rem 1.5rem;
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+            width: 100%; background: none; border: none; cursor: pointer; text-align: left;
+        }
+        .logout-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .header {
+            background: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            border-bottom: 1px solid #e8eaed;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .header-right { display: flex; align-items: center; gap: 1.25rem; }
+        .time-badge {
+            background: #38bdf8;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .user-info { display: flex; align-items: center; gap: 0.75rem; }
+        .user-avatar {
+            width: 40px; height: 40px;
+            background: #1e293b;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 0.9rem;
+        }
+        .user-details { font-size: 0.9rem; }
+        .user-details .name { font-weight: 600; color: #1a1d21; }
+        .user-details .role { color: #6b7280; font-size: 0.8rem; margin-top: 1px; }
+
+        .content { padding: 2rem; flex: 1; overflow-y: auto; }
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #92400e;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        .summary-card {
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .summary-card.today { background: #f472b6; }
+        .summary-card.week { background: #fb7185; }
+        .summary-card.month3 { background: #facc15; color: #1a1d21; }
+        .summary-card.month6 { background: #7dd3fc; }
+        .summary-card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .summary-card.month3 .summary-card-icon { background: rgba(0, 0, 0, 0.15); }
+        .summary-card-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .summary-card-value { font-size: 1.5rem; font-weight: 700; }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 1rem;
+        }
+        .table-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid #e8eaed;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .table th,
+        .table td {
+            padding: 0.875rem 1rem;
+            vertical-align: middle;
+            font-size: 0.875rem;
+        }
+        .table th {
+            background: #f7f8fa;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .table td { color: #374151; }
+        .table tbody tr:hover { background: #f7f8fa; }
+        .table th:nth-child(1), .table td:nth-child(1) { text-align: left; }
+        .table th:nth-child(2), .table td:nth-child(2) { text-align: right; }
+        .table th:nth-child(3), .table td:nth-child(3) { text-align: left; }
+        .table th:nth-child(4), .table td:nth-child(4) { text-align: left; }
+        .table th:nth-child(5), .table td:nth-child(5) { text-align: left; }
+        .table th:nth-child(6), .table td:nth-child(6) { text-align: center; }
+        .no-records {
+            padding: 2rem;
+            text-align: center;
+            color: #b91c1c;
+            font-weight: 600;
+        }
+        .status-badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-expired { background: #fee2e2; color: #991b1b; }
+        .status-soon { background: #fef3c7; color: #92400e; }
+        .status-ok { background: #d1fae5; color: #065f46; }
+        .btn-action {
+            padding: 0.4rem 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-action:hover { opacity: 0.9; }
+        .btn-delete {
+            padding: 0.4rem 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            background: #dc2626;
+            color: white;
+        }
+        .btn-delete:hover { background: #b91c1c; }
+        .action-buttons { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+
+        @media (max-width: 1024px) {
+            .summary-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 0; }
+            .header { padding: 1rem; }
+            .content { padding: 1rem; }
+            .summary-cards { grid-template-columns: 1fr; }
+            .table-container { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">P</div>
+            <div class="sidebar-title">SMS SYSTEM</div>
+        </div>
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li><a href="../dashboard/dashboard.html">Dashboard</a></li>
+                <li><a href="../user/users.html">Users</a></li>
+                <li><a href="../customer/ListCustomer.html">Customer</a></li>
+                <li><a href="../discount/Discount.html">Discount</a></li>
+                <li><a href="../supplier/ListSupplier.html">Suppliers</a></li>
+                <li><a href="../category/ListCategory.html">Category</a></li>
+                <li><a href="../product/ListProduct.html">Products</a></li>
+                <li><a href="../barcodeScanner/BarcodeScanner.html">Barcode Scanner</a></li>
+                <li><a href="../orders/ViewAllOrder.html">Orders</a></li>
+                <li><a href="../creditors/Creditors.html">Creditors</a></li>
+                <li><a href="Expired.html" class="active">Expired</a></li>
+                <li><a href="../report/report.html">Reports</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="../../systemAccessSecurity/login.html" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="header-right">
+                <div class="time-badge">11:17:29 AM</div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="name">kodemade</div>
+                        <div class="role">Administrator</div>
+                    </div>
+                    <div class="user-avatar">K</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1 class="page-title">Expiration Notification</h1>
+
+            <div class="summary-cards">
+                <div class="summary-card today">
+                    <div class="summary-card-icon">🛒</div>
+                    <div>
+                        <div class="summary-card-label">Expires Today</div>
+                        <div class="summary-card-value">0</div>
+                    </div>
+                </div>
+                <div class="summary-card week">
+                    <div class="summary-card-icon">⭐</div>
+                    <div>
+                        <div class="summary-card-label">Expires in 7 Days</div>
+                        <div class="summary-card-value">0</div>
+                    </div>
+                </div>
+                <div class="summary-card month3">
+                    <div class="summary-card-icon">🔄</div>
+                    <div>
+                        <div class="summary-card-label">Expires In 3 Month Time</div>
+                        <div class="summary-card-value">0</div>
+                    </div>
+                </div>
+                <div class="summary-card month6">
+                    <div class="summary-card-icon">✓</div>
+                    <div>
+                        <div class="summary-card-label">Expires in 6 Month</div>
+                        <div class="summary-card-value">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Expiration Details</h2>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Stock Qty</th>
+                            <th>Supplier</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Biro</td>
+                            <td>200</td>
+                            <td>ABC Supplies</td>
+                            <td>02/04/2025</td>
+                            <td><span class="status-badge status-soon">Soon</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="../product/ViewProductDetail.html?id=1" class="btn-action">View</a>
+                                    <a href="#" class="btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Exercise Book</td>
+                            <td>300</td>
+                            <td>Global Traders</td>
+                            <td>03/04/2025</td>
+                            <td><span class="status-badge status-soon">Soon</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="../product/ViewProductDetail.html?id=2" class="btn-action">View</a>
+                                    <a href="#" class="btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Colored Chalk</td>
+                            <td>200</td>
+                            <td>Prime Distributors</td>
+                            <td>05/04/2025</td>
+                            <td><span class="status-badge status-ok">OK</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="../product/ViewProductDetail.html?id=4" class="btn-action">View</a>
+                                    <a href="#" class="btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customer - Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            margin-top: 2rem;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ffe6cf;
+            /* Light orange background */
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .header-cell {
+            background-color: #ffe6cf;
+            font-weight: 600;
+            width: 15%;
+        }
+
+        .section-header {
+            background-color: #ffe6cf;
+            font-weight: 600;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Function: Add Customer</h1>
+
+    <h2>Screen Definition</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 50px;">#</th>
+                <th>Field Name</th>
+                <th>Type</th>
+                <th>Mandatory</th>
+                <th style="width: 100px;">Max Length</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Screen Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td></td>
+                <td>Displays "Add Customer"</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Close (X)</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td></td>
+                <td>Closes the modal and returns to the previous screen (List).</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Customer name</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td>50</td>
+                <td>Input field for the customer's full name.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Phone</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td>15</td>
+                <td>Input field for the customer's phone number.</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Amount</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td>20</td>
+                <td>Input field for the initial monetary amount/balance.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Cancel</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td></td>
+                <td>Cancels the operation and returns to the previous screen.</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Submit</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td></td>
+                <td>Submits the form to create the new customer in the system.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Use Case Description</h2>
+    <table>
+        <tbody>
+            <tr>
+                <td class="header-cell">Use Case ID</td>
+                <td style="width: 35%;">UC_AddCustomer</td>
+                <td class="header-cell">Use Case Name</td>
+                <td>Add Customer</td>
+            </tr>
+            <tr>
+                <td class="header-cell">Actor</td>
+                <td colspan="3">Cashier, Admin</td>
+            </tr>
+            <tr>
+                <td class="header-cell">Description</td>
+                <td colspan="3">This function allows the user to add a new customer record to the system with Name,
+                    Phone, and Initial Amount.</td>
+            </tr>
+            <tr>
+                <td class="header-cell">Pre-condition</td>
+                <td colspan="3">
+                    <ul>
+                        <li>User is logged into the system with appropriate permissions.</li>
+                        <li>User is viewing the Customer List screen.</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="header-cell">Post-condition</td>
+                <td colspan="3">
+                    <ul>
+                        <li>New customer record is created in the database.</li>
+                        <li>System redirects to the Customer List screen (or refreshes the list).</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="header-cell">Main flows</td>
+                <td colspan="3">
+                    <ol>
+                        <li>User clicks the "Add Customer" button on the Customer List screen.</li>
+                        <li>System displays the "Add Customer" modal window.</li>
+                        <li>User enters the <strong>Customer name</strong>.</li>
+                        <li>User enters the <strong>Phone</strong> number.</li>
+                        <li>User enters the <strong>Amount</strong>.</li>
+                        <li>User clicks the "Submit" button.</li>
+                        <li>System validates the input data (e.g., checks if phone is unique, fields are not empty).
+                        </li>
+                        <li>System saves the new customer to the database.</li>
+                        <li>System closes the modal and refreshes the Customer List.</li>
+                    </ol>
+                </td>
+            </tr>
+            <tr>
+                <td class="header-cell">Alternative flows</td>
+                <td colspan="3">
+                    <strong>A1. Cancel Add</strong>
+                    <br>
+                    At any point before step 6:
+                    <ul>
+                        <li>User clicks the "Cancel" button or the "Close" (X) icon.</li>
+                        <li>System closes the "Add Customer" modal without saving any data.</li>
+                        <li>System returns to the Customer List screen.</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="header-cell">Business Rules</td>
+                <td colspan="3">
+                    <ul>
+                        <li><strong>BR-01:</strong> Customer name is mandatory.</li>
+                        <li><strong>BR-02:</strong> Phone number must be unique in the system.</li>
+                        <li><strong>BR-03:</strong> Amount must be a valid numeric value.</li>
+                        <li><strong>BR-04:</strong> Only authorized roles (Cashier, Admin) can perform this action.</li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+
+</html>

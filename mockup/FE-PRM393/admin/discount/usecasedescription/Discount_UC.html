@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Management Documentation</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ffe6cf;
+            font-weight: bold;
+        }
+
+        .header-col {
+            background-color: #ffe6cf;
+            font-weight: bold;
+            width: 150px;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Table 3-7: Screen Definition (Discount List & Modals)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th class="center" style="width: 50px;">#</th>
+                <th>Field Name</th>
+                <th>Type</th>
+                <th>Mandatory</th>
+                <th class="center" style="width: 80px;">Max Length</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Screen Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays "Discount"</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Add Discount</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Opens the "Add Discount" modal</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>S/N</td>
+                <td>Number</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Serial number of the discount in the list</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>Discount Name</td>
+                <td>Text</td>
+                <td>Yes</td>
+                <td class="center">100</td>
+                <td>Name of the promotion/discount</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>Discount %</td>
+                <td>Number</td>
+                <td>Yes</td>
+                <td class="center">3</td>
+                <td>Percentage value of the discount</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Min Order Amount</td>
+                <td>Currency</td>
+                <td>Yes</td>
+                <td class="center">20</td>
+                <td>Minimum order value required to apply the discount</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>Start Date</td>
+                <td>Date</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Validity start date</td>
+            </tr>
+            <tr>
+                <td class="center">8</td>
+                <td>End Date</td>
+                <td>Date</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Validity end date</td>
+            </tr>
+            <tr>
+                <td class="center">9</td>
+                <td>Edit</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Opens the "Edit Discount" modal for the selected item</td>
+            </tr>
+            <tr>
+                <td class="center">10</td>
+                <td>Delete</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Deletes the discount (requires confirmation)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Use Case Description</h3>
+    <table>
+        <tr>
+            <td class="header-col">Use Case ID</td>
+            <td>UC46</td>
+            <td class="header-col">Use Case Name</td>
+            <td>Manage Discounts</td>
+        </tr>
+        <tr>
+            <td class="header-col">Author</td>
+            <td>ThinhNX</td>
+            <td class="header-col">Version</td>
+            <td>1.0</td>
+            <td class="header-col">Date</td>
+            <td>03/02/2026</td>
+        </tr>
+        <tr>
+            <td class="header-col">Actor</td>
+            <td colspan="5">Admin, Manager</td>
+        </tr>
+        <tr>
+            <td class="header-col">Description</td>
+            <td colspan="5">
+                This function allows Admin and Manager to view, create, update, and delete discount campaigns.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Precondition</td>
+            <td colspan="5">
+                PRE-01: The user is logged into the system.<br>
+                PRE-02: The user has permission to access the Discount module.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Trigger</td>
+            <td colspan="5">TRG-01: The user clicks the "Discount" menu item.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Post-Condition</td>
+            <td colspan="5">
+                POS-01: The discount list is updated reflecting any additions, modifications, or deletions.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6" class="header-col" style="background-color: #ffe6cf;">Main flows</td>
+        </tr>
+        <tr>
+            <td class="header-col">Step</td>
+            <td class="header-col">Actor</td>
+            <td colspan="4" class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">1</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">Accesses the Discount page.</td>
+        </tr>
+        <tr>
+            <td class="center">2</td>
+            <td>System</td>
+            <td colspan="4">Retrieves and displays the list of discounts.</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">Clicks <b>+ Add Discount</b>.</td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td colspan="4">Displays the "Add Discount" popup.</td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">Enters Discount Name, Percentage, Min Order Amount, Start Date, and End Date; clicks
+                <b>Submit</b>.</td>
+        </tr>
+        <tr>
+            <td class="center">6</td>
+            <td>System</td>
+            <td colspan="4">Validates data (checks empty fields, valid dates, etc.).</td>
+        </tr>
+        <tr>
+            <td class="center">7</td>
+            <td>System</td>
+            <td colspan="4">Saves the new discount and refreshes the list.</td>
+        </tr>
+    </table>
+
+    <h3>Alternative flows</h3>
+    <table>
+        <tr>
+            <td class="header-col">AT1</td>
+            <td colspan="2">Update Discount.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>Admin, Manager</td>
+            <td>Clicks <b>Edit</b> on a discount row.</td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td>Displays the "Edit Discount" popup with pre-filled data.</td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>Admin, Manager</td>
+            <td>Modifies the information and clicks <b>Update</b>.</td>
+        </tr>
+        <tr>
+            <td class="center">6</td>
+            <td>System</td>
+            <td>Updates the record and refreshes the list.</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table>
+        <tr>
+            <td class="header-col">AT2</td>
+            <td colspan="2">Delete Discount.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>Admin, Manager</td>
+            <td>Clicks <b>Delete</b> on a discount row.</td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td>Displays a confirmation dialog.</td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>Admin, Manager</td>
+            <td>Confirms the deletion.</td>
+        </tr>
+        <tr>
+            <td class="center">6</td>
+            <td>System</td>
+            <td>Removes the record and refreshes the list.</td>
+        </tr>
+    </table>
+
+    <h3>Business Rules</h3>
+    <table>
+        <tr>
+            <td class="center header-col" style="width: 50px;">#</td>
+            <td class="header-col">Rule Description</td>
+        </tr>
+        <tr>
+            <td class="center">BR-01</td>
+            <td>Discount % must be a positive number between 0 and 100.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-02</td>
+            <td>End Date must be greater than or equal to Start Date.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-03</td>
+            <td>Min Order Amount must be numeric and non-negative.</td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

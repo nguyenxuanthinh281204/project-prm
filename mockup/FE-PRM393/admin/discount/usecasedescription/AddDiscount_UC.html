@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Discount Documentation</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ffe6cf;
+            font-weight: bold;
+        }
+
+        .header-col {
+            background-color: #ffe6cf;
+            font-weight: bold;
+            width: 150px;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Table 3-8: Screen Definition (Add Discount Page)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th class="center" style="width: 50px;">#</th>
+                <th>Field Name</th>
+                <th>Type</th>
+                <th>Mandatory</th>
+                <th class="center" style="width: 80px;">Max Length</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Back Link</td>
+                <td>Link</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>"← Back to Discount List". Navigates back to the main Discount page.</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Page Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Displays "Add Discount"</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Discount Name</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td class="center">100</td>
+                <td>Name of the new discount.</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>Discount %</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td class="center">3</td>
+                <td>Percentage value (0-100).</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>Min Order Amount</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td class="center">20</td>
+                <td>Minimum order value required.</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Start Date</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td class="center">10</td>
+                <td>Start date (DD/MM/YYYY).</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>End Date</td>
+                <td>Text Input</td>
+                <td>Yes</td>
+                <td class="center">10</td>
+                <td>End date (DD/MM/YYYY).</td>
+            </tr>
+            <tr>
+                <td class="center">8</td>
+                <td>Cancel</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Cancels the operation and returns to the Discount list.</td>
+            </tr>
+            <tr>
+                <td class="center">9</td>
+                <td>Submit</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Submits the form to create the new discount.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Use Case Description</h3>
+    <table>
+        <tr>
+            <td class="header-col">Use Case ID</td>
+            <td>UC47</td>
+            <td class="header-col">Use Case Name</td>
+            <td>Add New Discount</td>
+        </tr>
+        <tr>
+            <td class="header-col">Author</td>
+            <td>ThinhNX</td>
+            <td class="header-col">Version</td>
+            <td>1.0</td>
+            <td class="header-col">Date</td>
+            <td>03/02/2026</td>
+        </tr>
+        <tr>
+            <td class="header-col">Actor</td>
+            <td colspan="5">Admin, Manager</td>
+        </tr>
+        <tr>
+            <td class="header-col">Description</td>
+            <td colspan="5">
+                This function allows Admin and Manager to add a new discount campaign to the system using a dedicated
+                page.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Precondition</td>
+            <td colspan="5">
+                PRE-01: The user is logged into the system.<br>
+                PRE-02: The user has navigated to the "Add Discount" page.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Trigger</td>
+            <td colspan="5">TRG-01: The user fills the form and clicks "Submit".</td>
+        </tr>
+        <tr>
+            <td class="header-col">Post-Condition</td>
+            <td colspan="5">
+                POS-01: A new discount is created and saved in the system.<br>
+                POS-02: The user is redirected to the Discount List page.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6" class="header-col" style="background-color: #ffe6cf;">Main flows</td>
+        </tr>
+        <tr>
+            <td class="header-col">Step</td>
+            <td class="header-col">Actor</td>
+            <td colspan="4" class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">1</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">Enters detailed information: Name, Percentage, Min Order Amount, Start Date, End Date.</td>
+        </tr>
+        <tr>
+            <td class="center">2</td>
+            <td>Admin, Manager</td>
+            <td colspan="4">Clicks <b>Submit</b>.</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>System</td>
+            <td colspan="4">Validates the input data (checks for required fields, valid number formats, date logic).
+            </td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td colspan="4">Creates the new discount record.</td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>System</td>
+            <td colspan="4">Redirects the user to the <b>Discount List</b> page.</td>
+        </tr>
+    </table>
+
+    <h3>Alternative flows</h3>
+    <table>
+        <tr>
+            <td class="header-col">AT1</td>
+            <td colspan="2">Cancel Creation.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">1</td>
+            <td>Admin, Manager</td>
+            <td>Clicks <b>Cancel</b> or the <b>Back Link</b>.</td>
+        </tr>
+        <tr>
+            <td class="center">2</td>
+            <td>System</td>
+            <td>Redirects to the Discount List page without saving.</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <h3>Business Rules</h3>
+    <table>
+        <tr>
+            <td class="center header-col" style="width: 50px;">#</td>
+            <td class="header-col">Rule Description</td>
+        </tr>
+        <tr>
+            <td class="center">BR-01</td>
+            <td>All fields are mandatory.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-02</td>
+            <td>Discount Name must be unique.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-03</td>
+            <td>Discount % must be between 1 and 100.</td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Customer Documentation</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ffe6cf;
+            font-weight: bold;
+        }
+
+        .header-col {
+            background-color: #ffe6cf;
+            font-weight: bold;
+            width: 150px;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Table 3-2: Screen Definition</h3>
+    <table>
+        <thead>
+            <tr>
+                <th class="center" style="width: 50px;">#</th>
+                <th>Field Name</th>
+                <th>Type</th>
+                <th>Mandatory</th>
+                <th class="center" style="width: 80px;">Max Length</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Update Customer Title</td>
+                <td>Label</td>
+                <td>Yes</td>
+                <td class="center">50</td>
+                <td>Displays the screen title "Update Customer"</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Close (x)</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center"></td>
+                <td>Closes the popup without saving</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Customer Name</td>
+                <td>Text</td>
+                <td>Yes</td>
+                <td class="center">100</td>
+                <td>Input field for customer full name</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>Phone</td>
+                <td>Text</td>
+                <td>Yes</td>
+                <td class="center">15</td>
+                <td>Input field for customer phone number</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>Amount</td>
+                <td>Text</td>
+                <td>Yes</td>
+                <td class="center">20</td>
+                <td>Input field for total purchase amount</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Cancel</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center">20</td>
+                <td>Closes the popup without saving</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>Update</td>
+                <td>Button</td>
+                <td>Yes</td>
+                <td class="center">20</td>
+                <td>Saves changes and closes the popup</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Use Case Description</h3>
+    <table>
+        <tr>
+            <td class="header-col">Use Case ID</td>
+            <td>UC40</td>
+            <td class="header-col">Use Case Name</td>
+            <td>Update Customer</td>
+        </tr>
+        <tr>
+            <td class="header-col">Author</td>
+            <td>ThinhNX</td>
+            <td class="header-col">Version</td>
+            <td>1.0</td>
+            <td class="header-col">Date</td>
+            <td>03/02/2026</td>
+        </tr>
+        <tr>
+            <td class="header-col">Actor</td>
+            <td colspan="5">Admin, Manager, Cashier</td>
+        </tr>
+        <tr>
+            <td class="header-col">Description</td>
+            <td colspan="5">
+                This function allows Admin, Manager, and Cashier to update existing customer information
+                including name, phone number, and accumulated amount.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Precondition</td>
+            <td colspan="5">
+                PRE-01: The user is logged into the system.<br>
+                PRE-02: The user has permission to access the Customer module.<br>
+                PRE-03: The Customer List screen is displayed.
+            </td>
+        </tr>
+        <tr>
+            <td class="header-col">Trigger</td>
+            <td colspan="5">TRG-01: The user clicks the "Edit" button on a specific customer in the list.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Post-Condition</td>
+            <td colspan="5">
+                POS-01: The customer information is updated successfully in the database.<br>
+                POS-02: The system returns to the Customer List screen with updated data.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6" class="header-col" style="background-color: #ffe6cf;">Main flows</td>
+        </tr>
+        <tr>
+            <td class="header-col">Step</td>
+            <td class="header-col">Actor</td>
+            <td colspan="4" class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">1</td>
+            <td>Admin, Manager, Cashier</td>
+            <td colspan="4">Clicks the <b>Edit</b> button on a customer row in the list.</td>
+        </tr>
+        <tr>
+            <td class="center">2</td>
+            <td>System</td>
+            <td colspan="4">Displays the <b>Update Customer</b> popup with the selected customer's current information
+                (Name, Phone, Amount).</td>
+        </tr>
+        <tr>
+            <td class="center">3</td>
+            <td>Admin, Manager, Cashier</td>
+            <td colspan="4">Modifies the information (Name, Phone, or Amount) and clicks the <b>Update</b> button.</td>
+        </tr>
+        <tr>
+            <td class="center">4</td>
+            <td>System</td>
+            <td colspan="4">Validates the input data (see Business Rules).</td>
+        </tr>
+        <tr>
+            <td class="center">5</td>
+            <td>System</td>
+            <td colspan="4">Updates the customer record in the database.</td>
+        </tr>
+        <tr>
+            <td class="center">6</td>
+            <td>System</td>
+            <td colspan="4">Closes the popup and refreshes the Customer List screen.</td>
+        </tr>
+    </table>
+
+    <h3>Alternative flows</h3>
+    <table>
+        <tr>
+            <td class="header-col">AT1</td>
+            <td colspan="2">At step 3 in the main flows, if the user decides not to update.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">3.1</td>
+            <td>Admin, Manager, Cashier</td>
+            <td>Clicks the <b>Cancel</b> button or the <b>Close (x)</b> icon.</td>
+        </tr>
+        <tr>
+            <td class="center">3.2</td>
+            <td>System</td>
+            <td>Closes the popup without saving changes and returns to Customer List.</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table>
+        <tr>
+            <td class="header-col">AT2</td>
+            <td colspan="2">At step 4 in the main flows, if Validation Fails.</td>
+        </tr>
+        <tr>
+            <td class="header-col">Sub step</td>
+            <td class="header-col">Actor</td>
+            <td class="header-col">Action</td>
+        </tr>
+        <tr>
+            <td class="center">4.1</td>
+            <td>System</td>
+            <td>Detects invalid data (e.g. empty name, invalid phone format).</td>
+        </tr>
+        <tr>
+            <td class="center">4.2</td>
+            <td>System</td>
+            <td>Displays an error message indicating the issue.</td>
+        </tr>
+        <tr>
+            <td class="center">4.3</td>
+            <td>Admin, Manager, Cashier</td>
+            <td>Corrects the information and clicks <b>Update</b> again.</td>
+        </tr>
+    </table>
+
+    <h3>Business Rules</h3>
+    <table>
+        <tr>
+            <td class="center header-col" style="width: 50px;">#</td>
+            <td class="header-col">Rule Description</td>
+        </tr>
+        <tr>
+            <td class="center">BR-01</td>
+            <td>Customer Name cannot be empty.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-02</td>
+            <td>Phone number must be valid digits and must be unique in the system.</td>
+        </tr>
+        <tr>
+            <td class="center">BR-03</td>
+            <td>Amount must be a numeric value and displayed in Vietnamese Dong (VND).</td>
+        </tr>
+        <tr>
+            <td class="center">BR-04</td>
+            <td>Only Admin, Manager, and Cashier can perform this action.</td>
+        </tr>
+    </table>
+
+</body>
+
+</html>
