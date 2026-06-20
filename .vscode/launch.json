@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-BCryptGenerator<supermarket>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.supermarket.supermarket.BCryptGenerator",
+      "projectName": "supermarket",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-SupermarketApplication<supermarket>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.supermarket.supermarket.SupermarketApplication",
+      "projectName": "supermarket",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

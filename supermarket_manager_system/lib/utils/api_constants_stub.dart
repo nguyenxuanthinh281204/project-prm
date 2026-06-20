@@ -7,5 +7,5 @@ String getBaseUrl() {
   if (customBaseUrl.isNotEmpty) {
     return customBaseUrl;
   }
-  return 'http://localhost:8080';
+  return 'http://localhost:8085';
 }

@@ -20,4 +20,9 @@ class ApiConstants {
   static const String dashboardTransactionsPath = '/api/orders/today-transactions';
   static const String revenueReportPath = '/api/reports/revenue';
   static const String discountsPath = '/api/discounts';
+  static const String expirationStatsPath = '/api/expiration/stats';
+  static const String expirationTodayPath = '/api/expiration/today';
+  static const String expiration7DaysPath = '/api/expiration/7days';
+  static const String expiration3MonthsPath = '/api/expiration/3months';
+  static const String expiration6MonthsPath = '/api/expiration/6months';
 }
