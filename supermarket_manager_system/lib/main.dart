@@ -38,10 +38,10 @@ class SupermarketManagerApp extends StatelessWidget {
       final isLoggedIn = AppSession.instance.isLoggedIn;
       final isPublicRoute =
           path == '/login' ||
-              path == '/' ||
-              path == '/forgot-password' ||
-              path == '/verify-otp' ||
-              path == '/set-new-password';
+          path == '/' ||
+          path == '/forgot-password' ||
+          path == '/verify-otp' ||
+          path == '/set-new-password';
 
       if (!isLoggedIn && !isPublicRoute) {
         return '/login';

@@ -10,5 +10,5 @@ String getBaseUrl() {
   if (customBaseUrl.isNotEmpty) {
     return customBaseUrl;
   }
-  return Platform.isAndroid ? 'http://10.0.2.2:8085' : 'http://localhost:8085';
+  return Platform.isAndroid ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
 }

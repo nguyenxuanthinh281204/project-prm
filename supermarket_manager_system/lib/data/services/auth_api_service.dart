@@ -1,5 +1,7 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:supermarket_manager_system/domain/models/login_result.dart';
-import 'package:supermarket_manager_system/utils/api_client.dart';
 import 'package:supermarket_manager_system/utils/api_constants.dart';
 
 class AuthApiService {
@@ -7,44 +9,97 @@ class AuthApiService {
     required String emailOrUsername,
     required String password,
   }) async {
-    final response = await ApiClient.post(
-      ApiConstants.loginPath,
-      body: {
-        'email': emailOrUsername,
-        'password': password,
-      },
-    );
-    return LoginResult.fromJson(response as Map<String, dynamic>);
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.loginPath}');
+    late final http.Response response;
+    try {
+      response = await http.post(
+        uri,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'email': emailOrUsername, 'password': password}),
+      );
+    } catch (_) {
+      throw Exception(
+        'Cannot connect to server at ${ApiConstants.baseUrl}. '
+        'If running on a real phone, start app with '
+        '--dart-define=API_BASE_URL=http://<YOUR_PC_LAN_IP>:8080',
+      );
+    }
+
+    if (response.body.isEmpty) {
+      throw Exception('Empty server response');
+    }
+
+    final Map<String, dynamic> json = jsonDecode(response.body);
+    final result = LoginResult.fromJson(json);
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return result;
+    }
+
+    throw Exception(result.message);
   }
 
   Future<String> forgotPassword(String email) async {
-    final response = await ApiClient.post(
-      ApiConstants.forgotPasswordPath,
-      queryParams: {'email': email},
+    final uri = Uri.parse(
+      '${ApiConstants.baseUrl}${ApiConstants.forgotPasswordPath}?email=${Uri.encodeComponent(email)}',
     );
-    return response as String? ?? 'OTP sent to your email';
+    final response = await http.post(uri);
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return response.body;
+    } else {
+      String errorMessage = response.body;
+      if (errorMessage.startsWith('Error: ')) {
+        errorMessage = errorMessage.replaceFirst('Error: ', '');
+      }
+      if (errorMessage.isEmpty) {
+        errorMessage = 'Failed to send OTP (Status: ${response.statusCode})';
+      }
+      throw errorMessage;
+    }
   }
 
   Future<String> verifyOtp(String otp) async {
-    final response = await ApiClient.post(
-      ApiConstants.verifyOtpPath,
-      queryParams: {'otp': otp},
+    final uri = Uri.parse(
+      '${ApiConstants.baseUrl}${ApiConstants.verifyOtpPath}?otp=${Uri.encodeComponent(otp)}',
     );
-    return response as String? ?? 'OTP verified';
+    final response = await http.post(uri);
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return response.body;
+    } else {
+      String errorMessage = response.body;
+      if (errorMessage.startsWith('Error: ')) {
+        errorMessage = errorMessage.replaceFirst('Error: ', '');
+      }
+      if (errorMessage.isEmpty) {
+        errorMessage = 'Invalid OTP (Status: ${response.statusCode})';
+      }
+      throw errorMessage;
+    }
   }
 
   Future<String> resetPassword({
     required String otp,
     required String newPassword,
   }) async {
-    final response = await ApiClient.post(
-      ApiConstants.resetPasswordPath,
-      queryParams: {
-        'otp': otp,
-        'newPassword': newPassword,
-      },
+    final uri = Uri.parse(
+      '${ApiConstants.baseUrl}${ApiConstants.resetPasswordPath}?otp=${Uri.encodeComponent(otp)}&newPassword=${Uri.encodeComponent(newPassword)}',
     );
-    return response as String? ?? 'Password reset successfully';
+    final response = await http.post(uri);
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return response.body;
+    } else {
+      String errorMessage = response.body;
+      if (errorMessage.startsWith('Error: ')) {
+        errorMessage = errorMessage.replaceFirst('Error: ', '');
+      }
+      if (errorMessage.isEmpty) {
+        errorMessage =
+            'Failed to reset password (Status: ${response.statusCode})';
+      }
+      throw errorMessage;
+    }
   }
 }
-

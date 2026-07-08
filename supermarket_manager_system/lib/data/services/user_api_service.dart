@@ -1,14 +1,28 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:supermarket_manager_system/domain/models/role_option.dart';
 import 'package:supermarket_manager_system/domain/models/user_detail.dart';
 import 'package:supermarket_manager_system/domain/models/user_list_item.dart';
-import 'package:supermarket_manager_system/utils/api_client.dart';
 import 'package:supermarket_manager_system/utils/api_constants.dart';
 
 class UserApiService {
   Future<List<UserListItem>> getUsers() async {
-    final response = await ApiClient.get(ApiConstants.usersPath);
-    return (response as List)
-        .map((item) => UserListItem.fromJson(item as Map<String, dynamic>))
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}');
+    final response = await http.get(uri);
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception('Failed to load users');
+    }
+
+    final decoded = jsonDecode(response.body);
+    if (decoded is! List) {
+      throw Exception('Invalid users response format');
+    }
+
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map(UserListItem.fromJson)
         .toList();
   }
 
@@ -20,29 +34,64 @@ class UserApiService {
     required String userRole,
     String? idCard,
   }) async {
-    await ApiClient.post(
-      ApiConstants.usersPath,
-      body: {
-        'fullname': fullname.trim(),
-        'username': username.trim(),
-        'email': email.trim(),
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}');
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'fullname': fullname,
+        'username': username,
+        'email': email,
         'password': password,
+        'idCard': (idCard == null || idCard.trim().isEmpty) ? null : idCard.trim(),
         'userRole': userRole,
-        if (idCard != null && idCard.isNotEmpty) 'idCard': idCard.trim(),
-      },
+      }),
     );
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return;
+    }
+
+    if (response.body.isNotEmpty) {
+      throw Exception(response.body);
+    }
+    throw Exception('Failed to create user');
   }
 
   Future<List<RoleOption>> getRoles() async {
-    final response = await ApiClient.get(ApiConstants.userRolesPath);
-    return (response as List)
-        .map((item) => RoleOption.fromJson(item as Map<String, dynamic>))
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.userRolesPath}');
+    final response = await http.get(uri);
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception('Failed to load roles');
+    }
+
+    final decoded = jsonDecode(response.body);
+    if (decoded is! List) {
+      throw Exception('Invalid roles response format');
+    }
+
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map(RoleOption.fromJson)
+        .where((role) => role.name.isNotEmpty)
         .toList();
   }
 
   Future<UserDetail> getUserDetail(int userId) async {
-    final response = await ApiClient.get('${ApiConstants.usersPath}/$userId');
-    return UserDetail.fromJson(response as Map<String, dynamic>);
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}/$userId');
+    final response = await http.get(uri);
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception('Failed to load user details');
+    }
+
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map<String, dynamic>) {
+      throw Exception('Invalid user detail response format');
+    }
+
+    return UserDetail.fromJson(decoded);
   }
 
   Future<void> updateUser({
@@ -54,29 +103,53 @@ class UserApiService {
     String? idCard,
     String? password,
   }) async {
-    await ApiClient.put(
-      '${ApiConstants.usersPath}/$userId',
-      body: {
-        'fullname': fullname.trim(),
-        'username': username.trim(),
-        'email': email.trim(),
-        'userRole': userRole,
-        if (idCard != null && idCard.isNotEmpty) 'idCard': idCard.trim(),
-        if (password != null && password.isNotEmpty) 'password': password,
-      },
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}/$userId');
+    final body = <String, dynamic>{
+      'fullname': fullname,
+      'username': username,
+      'email': email,
+      'idCard': (idCard == null || idCard.trim().isEmpty) ? null : idCard.trim(),
+      'userRole': userRole,
+    };
+    if (password != null && password.trim().isNotEmpty) {
+      body['password'] = password.trim();
+    }
+
+    final response = await http.put(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(body),
     );
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return;
+    }
+
+    if (response.body.isNotEmpty) {
+      throw Exception(response.body);
+    }
+    throw Exception('Failed to update user');
   }
 
   Future<void> updateUserStatus({
     required int userId,
     required String status,
   }) async {
-    await ApiClient.patch(
-      '${ApiConstants.usersPath}/$userId/status',
-      body: {
-        'status': status,
-      },
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}/$userId/status');
+    final response = await http.patch(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'status': status}),
     );
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return;
+    }
+
+    if (response.body.isNotEmpty) {
+      throw Exception(response.body);
+    }
+    throw Exception('Failed to update user status');
   }
 
   Future<UserDetail> updateProfile({
@@ -88,18 +161,32 @@ class UserApiService {
     String? address,
     String? dob,
   }) async {
-    final response = await ApiClient.put(
-      '${ApiConstants.usersPath}/$userId/profile',
-      body: {
-        'fullname': fullname.trim(),
-        'email': email.trim(),
-        if (idCard != null && idCard.isNotEmpty) 'idCard': idCard.trim(),
-        if (phone != null && phone.isNotEmpty) 'phone': phone.trim(),
-        if (address != null && address.isNotEmpty) 'address': address.trim(),
-        if (dob != null && dob.isNotEmpty) 'dob': dob.trim(),
-      },
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}/$userId/profile');
+    final response = await http.put(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'fullname': fullname,
+        'email': email,
+        'idCard': (idCard == null || idCard.trim().isEmpty) ? null : idCard.trim(),
+        'phone': (phone == null || phone.trim().isEmpty) ? null : phone.trim(),
+        'address': (address == null || address.trim().isEmpty) ? null : address.trim(),
+        'dob': (dob == null || dob.trim().isEmpty) ? null : dob.trim(),
+      }),
     );
-    return UserDetail.fromJson(response as Map<String, dynamic>);
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      if (response.body.isNotEmpty) {
+        throw Exception(response.body);
+      }
+      throw Exception('Failed to update profile');
+    }
+
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map<String, dynamic>) {
+      throw Exception('Invalid update profile response format');
+    }
+    return UserDetail.fromJson(decoded);
   }
 
   Future<void> changePassword({
@@ -107,13 +194,23 @@ class UserApiService {
     required String currentPassword,
     required String newPassword,
   }) async {
-    await ApiClient.put(
-      '${ApiConstants.usersPath}/$userId/password',
-      body: {
+    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.usersPath}/$userId/password');
+    final response = await http.put(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
         'currentPassword': currentPassword,
         'newPassword': newPassword,
-      },
+      }),
     );
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return;
+    }
+
+    if (response.body.isNotEmpty) {
+      throw Exception(response.body);
+    }
+    throw Exception('Failed to change password');
   }
 }
-
